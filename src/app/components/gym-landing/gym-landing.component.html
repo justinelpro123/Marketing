@@ -1,0 +1,176 @@
+<header class="navbar">
+  <div class="navbar-container">
+    <div class="logo">
+      <span class="logo-smart">Pool</span><span class="logo-fit">GYM</span>
+    </div>
+
+    <div class="nav-right">
+      <nav class="nav-links">
+        <a href="#" class="nav-item">Nombre Boton 1</a>
+        <a href="#" class="nav-item">Nombre Boton 2</a>
+        <a href="#" class="nav-item">Nombre Boton 3</a>
+        <a href="#" class="nav-item">Nombre Boton 4</a>
+        <a href="#" class="nav-item">Nombre Boton 5</a>
+      </nav>
+
+      <a href="#planes" class="btn-inscription">¡Inscríbete ya!</a>
+
+      <button class="hamburger-btn" (click)="toggleMenu()" aria-label="Abrir menú">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="sidebar" [ngClass]="{'sidebar-open': isMenuOpen}">
+  <div class="sidebar-header">
+    <div class="sidebar-logo-container">
+      <img src="/logo-poolgym.jpg" alt="Logo PoolGYM" class="sidebar-logo-img" />
+    </div>
+    <button class="close-btn" (click)="toggleMenu()" aria-label="Cerrar menú">&times;</button>
+  </div>
+
+  <hr class="sidebar-divider" />
+
+  <nav class="sidebar-links">
+    
+    <a href="https://www.google.com/maps/search/?api=1&query=POOL+GYM+TALAVERA+Apurimac" target="_blank" (click)="toggleMenu()">
+      <svg class="sidebar-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+      </svg>
+      <span>Ubicación</span>
+    </a>
+
+    <a href="#nosotros" (click)="toggleMenu()">
+      <svg class="sidebar-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+      </svg>
+      <span>¿Quiénes somos?</span>
+    </a>
+
+    <a href="https://wa.me/51900325437?text=Hola%20PoolGym,%20me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n" target="_blank" (click)="toggleMenu()">
+      <svg class="sidebar-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+      </svg>
+      <span>Contactos</span>
+    </a>
+
+    <a href="#planes" (click)="toggleMenu()" class="sidebar-cta">
+      <svg class="sidebar-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+      </svg>
+      <span>INSCRÍBETE</span>
+    </a>
+  </nav>
+</div>
+
+<div class="sidebar-overlay" *ngIf="isMenuOpen" (click)="toggleMenu()"></div>
+
+
+<section class="hero-carousel-container">
+  <div class="carousel-track">
+    <div *ngFor="let slide of slides; let i = index" 
+         class="carousel-slide" 
+         [ngClass]="{'slide-active': i === currentSlide}"
+         [style.background-image]="'url(' + slide + ')'">
+    </div>
+  </div>
+
+  <div class="carousel-overlay"></div>
+
+  <div class="hero-content">
+    <span class="promo-badge">Solo por tiempo limitado</span>
+    <h1 class="hero-title">ENTRENA EN EL MEJOR <span class="highlight">GIMNASIO</span></h1>
+    <p class="hero-subtitle">Instalaciones de primer nivel con planes diseñados para cumplir tus objetivos.</p>
+    <a href="#planes" class="btn-hero-cta">Ver Promociones</a>
+  </div>
+
+  <div class="carousel-dots">
+    <span *ngFor="let slide of slides; let i = index" 
+          class="dot" 
+          [ngClass]="{'dot-active': i === currentSlide}"
+          (click)="setSlide(i)">
+    </span>
+  </div>
+</section> 
+
+
+<section id="planes" class="planes-section">
+  <div class="planes-container">
+    <h2 class="section-title">Elige tu plan ideal</h2>
+    <p class="section-subtitle">Comienza a entrenar hoy mismo en la sede de tu preferencia.</p>
+
+    <div class="planes-grid">
+      <div *ngFor="let plan of plans" 
+           [ngClass]="{'card-featured': plan.isFeatured, 'card-standard': !plan.isFeatured}"
+           class="plan-card">
+        
+        <span *ngIf="plan.isFeatured" class="tag-featured">El más elegido</span>
+
+        <div class="card-content">
+          <h3 class="plan-name">{{ plan.name }}</h3>
+          <p *ngIf="plan.discountNote" class="plan-discount">{{ plan.discountNote }}</p>
+          
+          <div class="price-container">
+            <span class="price-label">DESDE</span>
+            <span class="price-amount">S/ {{ plan.price | number:'1.2-2' }}</span>
+            <span class="price-period">/mes</span>
+          </div>
+
+          <hr class="card-divider" />
+
+          <ul class="benefits-list">
+            <li *ngFor="let benefit of plan.benefits">
+              <svg class="check-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span>{{ benefit }}</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card-action">
+          <button (click)="selectPlan(plan.name)"
+                  [ngClass]="{'btn-yellow': plan.isFeatured, 'btn-black': !plan.isFeatured}"
+                  class="btn-plan">
+            Inscribirme
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer-section">
+    <div class="footer-container">
+      
+      <div class="footer-logo">
+        <img src="/logo-poolgym.jpg" alt="Logo PoolGYM" class="footer-logo-img" />
+      </div>
+
+      <hr class="footer-divider" />
+
+      <div class="footer-social-wrapper">
+        <p class="social-title">Síguenos</p>
+        
+        <div class="social-icons-container">
+          <a href="https://web.facebook.com/profile.php?id=100063207910789" target="_blank" class="social-btn" aria-label="Ir a Facebook de PoolGYM">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z"/>
+            </svg>
+          </a>
+
+          <a href="https://www.instagram.com/pool_gymtalavera/" target="_blank" class="social-btn" aria-label="Ir a Instagram de PoolGYM">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</section>
