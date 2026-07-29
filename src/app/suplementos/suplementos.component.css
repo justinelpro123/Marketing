@@ -1,0 +1,216 @@
+/* =========================================
+   VARIABLES GLOBALES DEL COMPONENTE
+   ========================================= */
+.suplementos-container {
+  --gym-yellow: #ffb700;
+  --bg-dark: #0a0a0a;
+  --card-bg: #141414;
+  --text-light: #ffffff;
+  --text-gray: #a0a0a0;
+  
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  padding: 60px 20px;
+  min-height: 100vh;
+  font-family: 'Montserrat', sans-serif; /* Usamos la fuente de tu index */
+}
+
+/* =========================================
+   ENCABEZADO Y BUSCADOR
+   ========================================= */
+.intro-section {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.page-title {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 45px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.highlight {
+  color: var(--gym-yellow);
+}
+
+.intro-text {
+  font-size: 16px;
+  color: var(--text-gray);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Buscador Estilo Neón/Oscuro */
+.search-container {
+  margin-top: 30px;
+}
+
+.search-input {
+  width: 100%;
+  max-width: 450px;
+  padding: 15px 25px;
+  background-color: var(--card-bg);
+  border: 2px solid #333;
+  color: var(--text-light);
+  border-radius: 30px;
+  font-size: 16px;
+  outline: none;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.search-input::placeholder {
+  color: #555;
+}
+
+.search-input:focus {
+  border-color: var(--gym-yellow);
+  box-shadow: 0 0 15px rgba(255, 183, 0, 0.2);
+}
+
+/* =========================================
+   GRILLA DE PRODUCTOS
+   ========================================= */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   TARJETAS DE PRODUCTO (Efecto Hover 3D)
+   ========================================= */
+.product-card {
+  background-color: var(--card-bg);
+  border: 1px solid #222;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.product-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--gym-yellow);
+  box-shadow: 0 15px 30px rgba(255, 183, 0, 0.1);
+}
+
+/* Contenedor de Imagen */
+.product-img-box {
+  width: 100%;
+  height: 280px;
+  background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-img {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+  transition: transform 0.5s ease;
+  filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5)); /* Sombra realista al bote */
+}
+
+.product-card:hover .product-img {
+  transform: scale(1.15) rotate(-3deg);
+}
+
+/* Etiquetas (Top Ventas, etc) */
+.badge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background-color: #333;
+  color: var(--text-light);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  z-index: 2;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.badge.top-seller {
+  background-color: var(--gym-yellow);
+  color: var(--bg-dark);
+}
+
+/* Textos de la Tarjeta */
+.product-info {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.product-info h3 {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0 0 8px 0;
+  color: var(--text-light);
+}
+
+.category {
+  font-size: 12px;
+  color: var(--gym-yellow);
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+}
+
+.desc {
+  font-size: 14px;
+  color: var(--text-gray);
+  line-height: 1.6;
+  margin-bottom: 25px;
+  flex-grow: 1;
+}
+
+/* Pie de Tarjeta (Precio y Botón) */
+.product-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #333;
+  padding-top: 20px;
+}
+
+.price {
+  font-size: 24px;
+  font-family: 'Archivo Black', sans-serif;
+  color: var(--text-light);
+}
+
+.btn-buy {
+  background-color: transparent;
+  color: var(--gym-yellow);
+  border: 2px solid var(--gym-yellow);
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-buy:hover {
+  background-color: var(--gym-yellow);
+  color: var(--bg-dark);
+  box-shadow: 0 0 15px rgba(255, 183, 0, 0.4);
+}

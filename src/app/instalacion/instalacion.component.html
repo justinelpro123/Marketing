@@ -1,0 +1,18 @@
+
+<section class="instalaciones-section">
+  <div class="header-title">
+    <h1>Nuestras <span>Instalaciones</span></h1>
+    <p>Espacios de primer nivel diseñados para que alcances tus objetivos.</p>
+  </div>
+
+  <div class="gallery-grid">
+    @for (foto of fotos; track foto.url) {
+      <div class="gallery-item">
+        <img [src]="foto.url" [alt]="foto.descripcion">
+        <div class="overlay">
+          <span>{{ foto.descripcion }}</span>
+        </div>
+      </div>
+    }
+  </div>
+</section>

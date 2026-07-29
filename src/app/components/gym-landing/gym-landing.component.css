@@ -15,8 +15,10 @@
   top: 0;
   left: 0;
   width: 100%;
-  background-color: #ffffff;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  opacity: 1 !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   z-index: 50;
   box-sizing: border-box;
 }
@@ -866,4 +868,25 @@ a.social-btn:hover {
   backdrop-filter: blur(3px); /* Difumina un poco el fondo */
   z-index: 1050;
   transition: opacity 0.3s ease;
+}
+.btn-instalaciones {
+  background-color: transparent; /* Quitamos el fondo azul */
+  color: #000000; /* Texto negro para que coincida con el menú y el logo */
+  border: none;
+  padding: 8px 15px; 
+  font-size: 16px;
+  font-weight: 500; /* Un grosor medio, elegante y limpio */
+  font-family: inherit; /* Hereda la fuente general de tu navbar */
+  cursor: pointer;
+  transition: color 0.3s ease; /* Transición suave solo en el color de texto */
+}
+
+/* Efecto al pasar el mouse: usamos el amarillo de tu botón "VER PLANES" */
+.btn-instalaciones:hover {
+  color: #ffb700; /* Ajusta este código hexadecimal al amarillo exacto de tu botón principal si es necesario */
+}
+
+/* Efecto muy sutil al hacer clic */
+.btn-instalaciones:active {
+  transform: scale(0.98); 
 }

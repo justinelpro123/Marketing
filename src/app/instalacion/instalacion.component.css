@@ -1,0 +1,95 @@
+.instalaciones-section {
+  padding: 60px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: inherit;
+}
+
+.header-title {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.header-title h1 {
+  font-size: 36px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #000; /* Negro para mantener el minimalismo */
+}
+
+/* El toque amarillo en el título */
+.header-title h1 span {
+  color: #ffb700; 
+}
+
+.header-title p {
+  font-size: 18px;
+  color: #555;
+  margin-top: 10px;
+}
+
+/* Configuración del Grid */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+/* Tarjetas de imágenes */
+.gallery-item {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 4 / 3; /* Mantiene un tamaño uniforme para todas las fotos */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+/* Capa oscura que aparece al pasar el mouse */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-bottom: 4px solid transparent;
+}
+
+.overlay span {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+  padding: 0 15px;
+  transform: translateY(20px);
+  transition: transform 0.3s ease;
+}
+
+/* Efectos Hover (al pasar el ratón) */
+.gallery-item:hover img {
+  transform: scale(1.1); /* Efecto de zoom suave */
+}
+
+.gallery-item:hover .overlay {
+  opacity: 1;
+  border-bottom-color: #ffb700; /* Línea amarilla al estilo de tu web */
+}
+
+.gallery-item:hover .overlay span {
+  transform: translateY(0);
+}

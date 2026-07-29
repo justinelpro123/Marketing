@@ -1,0 +1,48 @@
+<div class="inscripcion-page">
+  <div class="form-container">
+    
+    <a routerLink="/" class="btn-back">← Volver al inicio</a>
+
+    <h1 class="page-title">COMIENZA TU <span class="highlight">CAMBIO</span></h1>
+    <p class="page-subtitle">Déjanos tus datos y asegura tu lugar en Pool Gym.</p>
+
+    <form (ngSubmit)="onSubmitForm()" class="inscription-form">
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" [(ngModel)]="formData.nombre" required placeholder="Tu nombre">
+        </div>
+        
+        <div class="form-group">
+          <label for="apellido">Apellido</label>
+          <input type="text" id="apellido" name="apellido" [(ngModel)]="formData.apellido" required placeholder="Tu apellido">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="plan">Plan de Entrenamiento</label>
+        <select id="plan" name="plan" [(ngModel)]="formData.plan" required>
+          <option value="" disabled selected>Selecciona un plan...</option>
+          <option value="Plan Interdiario">Plan Interdiario - S/ 70.00</option>
+          <option value="Plan Diario">Plan Diario - S/ 75.00</option>
+          <option value="Plan Airobico">Plan Airobico - S/ 60.00</option>
+          <option value="Plan Airobico + Maquinas">Plan Airobico + Maquinas - S/ 100.00</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="objetivo">¿Cuál es tu objetivo principal?</label>
+        <select id="objetivo" name="objetivo" [(ngModel)]="formData.objetivo" required>
+          <option value="" disabled selected>Selecciona tu meta...</option>
+          <option value="Bajar de peso">Bajar de peso</option>
+          <option value="Ganar masa muscular">Ganar masa muscular</option>
+          <option value="Tonificar y definir">Tonificar y definir</option>
+          <option value="Mejorar salud y resistencia">Mejorar salud y resistencia</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn-submit">ENVIAR INSCRIPCIÓN</button>
+    </form>
+  </div>
+</div>

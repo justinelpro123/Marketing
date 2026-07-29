@@ -1,0 +1,62 @@
+<div class="suplementos-container">
+  
+  <section class="intro-section">
+    <h1 class="page-title">NUESTROS <span class="highlight">SUPLEMENTOS</span></h1>
+    <p class="intro-text">
+      Potencia tus entrenamientos y acelera tus resultados con nuestra selección de nutrición deportiva.
+    </p>
+
+    <!-- Buscador Dinámico -->
+    <div class="search-container" style="margin-top: 20px;">
+      <input 
+        type="text" 
+        [(ngModel)]="textoBusqueda" 
+        placeholder="Buscar proteína, creatina, pre-entreno..." 
+        class="search-input">
+    </div>
+  </section>
+
+  <section class="products-section">
+    <div class="products-grid">
+      
+      <!-- Bucle dinámico: Angular crea una tarjeta por cada producto -->
+      @for (producto of productosFiltrados; track producto.id) {
+        <div class="product-card">
+          <div class="product-img-box">
+            
+            <!-- La etiqueta solo aparece si el producto tiene una -->
+            @if (producto.etiqueta) {
+              <span [class]="producto.claseEtiqueta">{{ producto.etiqueta }}</span>
+            }
+            
+            <img [src]="producto.imagen" [alt]="producto.nombre" class="product-img">
+          </div>
+          
+          <div class="product-info">
+            <h3>{{ producto.nombre }}</h3>
+            <p class="category">{{ producto.categoria }}</p>
+            <p class="desc">{{ producto.descripcion }}</p>
+            
+            <div class="product-footer">
+              <span class="price">S/ {{ producto.precio | number:'1.2-2' }}</span>
+              
+              <!-- Evento Clic conectado a TypeScript -->
+              <button class="btn-buy" (click)="comprarProducto(producto.nombre)">
+                Comprar en el Gym
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+      
+      <!-- Mensaje si no hay resultados en la búsqueda -->
+      @if (productosFiltrados.length === 0) {
+        <p style="grid-column: 1 / -1; text-align: center; color: #888;">
+          No encontramos ningún suplemento con ese nombre.
+        </p>
+      }
+
+    </div>
+  </section>
+
+</div>

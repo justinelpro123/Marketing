@@ -1,0 +1,200 @@
+/* --- CONTENEDOR PRINCIPAL: ESTILO SMART FIT (DARK MODE MODERNO) --- */
+.nosotros-container {
+  padding: 80px 20px;
+  /* Fondo oscuro con un sutil degradado radial tipo "reflector" desde arriba */
+  background: radial-gradient(circle at 50% 0%, #2a2a2a 0%, #121212 80%);
+  font-family: 'Montserrat', sans-serif;
+  color: #eaeaea;
+  min-height: 100vh;
+}
+
+/* INTRODUCCIÓN */
+.intro-section {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 60px auto;
+}
+
+.page-title {
+  font-size: 38px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Color de acento: Naranja/Amarillo vibrante pero elegante */
+.highlight {
+  color: #f5bc14; 
+}
+
+.intro-text {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #cccccc;
+}
+
+/* TÍTULOS DE SECCIÓN */
+.section-title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #999999;
+  margin-bottom: 50px;
+  font-size: 16px;
+}
+
+/* GRID DE ENTRENADORES */
+.trainers-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+  margin-bottom: 90px;
+}
+
+/* TARJETAS CON FONDO GRIS OSCURO Y BORDE SUTIL */
+.trainer-card {
+  background: #1c1c1c;
+  width: 280px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  border: 1px solid #333333;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efecto hover: Se levanta y brilla sutilmente con el color de acento */
+.trainer-card:hover {
+  transform: translateY(-10px);
+  border-color: #f5bc14;
+  box-shadow: 0 15px 40px rgba(245, 188, 20, 0.15);
+}
+
+.trainer-img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  background-color: #2a2a2a;
+  filter: grayscale(20%) contrast(110%); /* Le da un tono más rudo/épico a las fotos */
+  transition: filter 0.3s ease;
+}
+
+.trainer-card:hover .trainer-img {
+  filter: grayscale(0%) contrast(100%);
+}
+
+.trainer-info {
+  padding: 20px;
+  text-align: center;
+}
+
+.trainer-info h3 {
+  margin: 0 0 5px 0;
+  font-size: 22px;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.specialty {
+  margin: 0;
+  font-size: 14px;
+  color: #f5bc14;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* GRID DE TRANSFORMACIONES (ANTES Y DESPUÉS) */
+.transformations-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: center;
+}
+
+.transformation-card {
+  background: #1c1c1c;
+  max-width: 600px; /* Tarjeta más ancha */
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  padding: 20px;
+  border: 1px solid #333333;
+  transition: transform 0.3s ease;
+}
+
+.transformation-card:hover {
+  transform: translateY(-5px);
+  border-color: #555555;
+}
+
+.images-container {
+  display: flex;
+  gap: 15px;
+}
+
+.img-box {
+  position: relative;
+  flex: 1;
+}
+
+.trans-img {
+  width: 100%;
+  height: 380px; /* Mayor altura para mostrar el cuerpo completo o medio cuerpo */
+  object-fit: cover;
+  object-position: top center; /* Evita cortar la cabeza */
+  border-radius: 8px;
+  background-color: #2a2a2a;
+}
+
+/* ETIQUETAS "ANTES" Y "DESPUÉS" MODERNIZADAS */
+.label {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #121212;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  z-index: 2; /* Mantiene la etiqueta siempre visible sobre la foto */
+}
+
+.before {
+  background-color: #ffffff; /* Blanco limpio para el antes */
+}
+
+.after {
+  background-color: #f5bc14; /* Color vibrante para el éxito del después */
+}
+
+.testimonial {
+  margin-top: 25px;
+  font-style: italic;
+  color: #bbbbbb;
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: center;
+  padding: 0 10px;
+}
+
+.testimonial strong {
+  color: #ffffff;
+  font-style: normal;
+  display: block;
+  margin-top: 8px;
+}
