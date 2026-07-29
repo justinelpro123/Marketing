@@ -223,13 +223,24 @@
 /* =========================================
    RESPONSIVE (Ajustes para celulares/tablets)
    ========================================= */
-@media (max-width: 992px) {
-  /* Ocultamos los enlaces y el botón en pantallas pequeñas */
-  .nav-links, .btn-inscription {
-    display: none; 
-  }
+@media (max-width: 768px) {
   
+  /* Busca la clase que envuelve a tus botones (probablemente .nav-links o similar) */
+  .nav-links {
+    display: flex;         /* Asegúrate de quitar el 'display: none' si lo tiene */
+    overflow-x: auto;      /* Esto permite que los botones se deslicen de izquierda a derecha */
+    white-space: nowrap;   /* Evita que los botones se caigan a una segunda línea */
+    gap: 15px;             /* Espacio entre cada botón */
+    padding-bottom: 5px;   /* Un pequeño respiro abajo */
+    
+    /* Ajustes extra para que no choquen con el menú hamburguesa si decides dejar ambos */
+    width: 100%;
+  }
 
+  /* Este truco oculta la barrita gris del scroll para que se vea elegante en el celular */
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 /* =========================================
